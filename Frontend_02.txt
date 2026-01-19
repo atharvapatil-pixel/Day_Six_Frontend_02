@@ -1,0 +1,241 @@
+1) Variable Scope Issue (var)
+Bug:
+function printName() {
+  if (true) {
+    var name = "Akshay";
+  }
+  console.log(name);
+}
+printName();
+
+Problem
+ - var is function-scoped, not block-scoped.
+ 
+Fix 
+ - we can use let instead of var.
+ 
+ 
+--------------------------------------------------- 
+ 
+2) Strict Equality Type Mismatch
+Bug:
+let age = "18";
+
+if (age === 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+Problem:
+ -"18" is a string, 18 is a number.
+   "===" checks value and type.
+ 
+Fix:
+let age = 18;
+
+if (age === 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+----------------------------------------------
+   
+3) Array Index Out of Bounds
+
+Bug:
+const arr = [10, 20, 30];
+
+for (let i = 0; i <= arr.length; i++) {
+  console.log(arr[i]);
+}
+
+Problem:
+
+arr.length is not a valid index.
+
+Fix:
+for (let i = 0; i < arr.length; i++) {
+  console.log(arr[i]);
+}
+
+
+-------------------------------------------
+
+4) Asynchronous Code Issue
+
+Bug:
+
+let data;
+setTimeout(() => {
+  data = "Loaded";
+}, 1000);
+
+console.log(data);
+
+
+Problem:
+
+console.log runs before setTimeout finishes.
+
+Fix:
+
+let data;
+setTimeout(() => {
+  data = "Loaded";
+  console.log(data);
+}, 1000);
+
+
+-------------------------------------------------
+
+
+5) Missing Return Statement
+
+Bug:
+
+function add(a, b) {
+  a + b;
+}
+
+const result = add(2, 3);
+console.log(result);
+
+Problem:
+
+Function does not return anything → undefined.
+
+Fix:
+
+function add(a, b) {
+  return a + b;
+}
+const result = add(2, 3);
+console.log(result);
+
+
+-------------------------------------------
+
+
+6) Event Listener Called Immediately
+
+Bug:
+
+<button id="btn">Click</button>
+<script>
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", handleClick());
+
+  function handleClick() {
+    alert("Clicked");
+  }
+</script>
+
+Problem:
+
+handleClick() is executed immediately.
+
+
+Fix:
+
+btn.addEventListener("click", handleClick);
+
+
+--------------------------------------------------------------
+
+7) Missing Return in fetch
+
+Bug:
+
+fetch("https://api.example.com/data")
+  .then((res) => {
+    res.json();
+  })
+  .then((data) => {
+    console.log(data);
+  });
+
+
+Problem:
+
+res.json() is not returned.
+
+
+Fix:
+
+fetch("https://api.example.com/data")
+  .then((res) => {
+    return res.json();
+  })
+  .then((data) => {
+    console.log(data);
+  });
+
+
+----------------------------------------------------------------
+
+8) Variable Name Mismatch in map
+
+Bug:
+
+const nums = [1, 2, 3, 4];
+
+const result = nums.map(No => {
+  if (n % 2 === 0) {
+    return n * 2;
+  }
+});
+
+console.log(result);
+
+
+Problem:
+
+Used No but referenced n.
+
+
+Fix:
+
+const result = nums.map(n => {
+  if (n % 2 === 0) {
+    return n * 2;
+  }
+  return n;
+});
+
+
+------------------------------------------------------
+
+
+9) Arrow Function & this
+
+Bug:
+
+const person = {
+  name: "Amar",
+  greet: () => {
+    console.log("Hello " + this.name);
+  },
+};
+
+person.greet();
+
+
+Problem:
+
+Arrow functions do not have their own this.
+
+
+Fix:
+
+const person = {
+  name: "Amar",
+  greet() {
+    console.log("Hello " + this.name);
+  },
+};
+
+person.greet();
+
+
